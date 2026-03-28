@@ -1,11 +1,17 @@
 defmodule Helpdesk.Support.Ticket do
-  use Ash.Resource, domain: Helpdesk.Support
+  use Ash.Resource,
+    domain: Helpdesk.Support,
+    data_layer: Ash.DataLayer.Ets
 
   actions do
     defaults [:read]
 
     create :open do
       accept [:subject]
+    end
+
+    update :assign do
+      accept [:representative_id]
     end
 
     update :close do
@@ -33,5 +39,9 @@ defmodule Helpdesk.Support.Ticket do
 
       allow_nil? false
     end
+  end
+
+  relationships do
+    belongs_to :representative, Helpdesk.Support.Representative
   end
 end
