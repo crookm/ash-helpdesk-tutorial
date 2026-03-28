@@ -7,6 +7,16 @@ defmodule Helpdesk.Support.Ticket do
     create :open do
       accept [:subject]
     end
+
+    update :close do
+      accept []
+
+      validate attribute_does_not_equal(:status, :closed) do
+        message "ticket is already closed"
+      end
+
+      change set_attribute(:status, :closed)
+    end
   end
 
   attributes do
