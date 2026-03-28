@@ -3,6 +3,6 @@ defmodule HelpdeskTest do
   doctest Helpdesk
 
   test "greets the world" do
-    assert Helpdesk.hello() == :world
+    assert Helpdesk.hello("matt") == "hello, matt!"
   end
 end

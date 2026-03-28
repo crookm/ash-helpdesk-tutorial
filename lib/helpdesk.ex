@@ -8,11 +8,12 @@ defmodule Helpdesk do
 
   ## Examples
 
-      iex> Helpdesk.hello()
-      :world
+      iex> Helpdesk.hello("matt")
+      "hello, matt!"
 
   """
-  def hello do
-    :world
+  @spec hello(String.t()) :: String.t()
+  def hello(name) do
+    "hello, #{name}!"
   end
 end
